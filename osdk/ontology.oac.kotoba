@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7132
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.sprayshopcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7132")
+  (:iri-base "https://itonami.cloud/ns/spray-shop-coordination#")
+
+  (class :spray-shop-coordination/SprayShopJob
+    (:extends [:kotoba/Resource])
+    (:implements [:spray-shop-coordination/DomainGovernedArtifact])
+    (:primary-key :spray-shop-coordination/entityId)
+    (:required [:spray-shop-coordination/entityId :spray-shop-coordination/jobCode :spray-shop-coordination/finishType :spray-shop-coordination/scheduledStart :spray-shop-coordination/scheduledEnd :spray-shop-coordination/priority :spray-shop-coordination/isActive])
+    (:invariant "Hard invariants (sprayer provenance, shop fire-safety) always hold and are never overridable; soft preferences may be relaxed under governor")
+    (:meaning "governor"))
+
+  (class :spray-shop-coordination/SprayCrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:spray-shop-coordination/DomainGovernedArtifact])
+    (:primary-key :spray-shop-coordination/entityId)
+    (:required [:spray-shop-coordination/entityId :spray-shop-coordination/workerName :spray-shop-coordination/certificationLevel :spray-shop-coordination/provenanceHash :spray-shop-coordination/hireDate :spray-shop-coordination/isCertified])
+    (:invariant "State-graph transitions follow :intake -> :advise -> :govern -> :decide -> :commit with :ok? branching to :request-approval or :hold; no tra")
+    (:meaning "actor"))
+
+  (class :spray-shop-coordination/CoatingProcess
+    (:extends [:kotoba/Resource])
+    (:implements [:spray-shop-coordination/DomainGovernedArtifact])
+    (:primary-key :spray-shop-coordination/entityId)
+    (:required [:spray-shop-coordination/entityId :spray-shop-coordination/processName :spray-shop-coordination/sprayPressure :spray-shop-coordination/filmThickness :spray-shop-coordination/cureTimeMinutes :spray-shop-coordination/isCompliant])
+    (:invariant "Advisory output must be produced before governor evaluation; the advisor may suggest but never override governor decisions.")
+    (:meaning "advisor"))
+
+  (class :spray-shop-coordination/ShopGovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:spray-shop-coordination/DomainGovernedArtifact])
+    (:primary-key :spray-shop-coordination/entityId)
+    (:required [:spray-shop-coordination/entityId :spray-shop-coordination/policyCode :spray-shop-coordination/constraintType :spray-shop-coordination/isHardInvariant :spray-shop-coordination/lastEvaluated :spray-shop-coordination/evaluationCount])
+    (:invariant "Process measurements must satisfy physics.edn solver constraints; non-compliant measurements trigger :hold state and require human-in-the-lo")
+    (:meaning "physics-spec"))
+
+  (class :spray-shop-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:spray-shop-coordination/DomainGovernedArtifact])
+    (:primary-key :spray-shop-coordination/entityId)
+    (:required [:spray-shop-coordination/entityId :spray-shop-coordination/actionCode :spray-shop-coordination/actorId :spray-shop-coordination/decisionOutcome :spray-shop-coordination/recordedAt :spray-shop-coordination/isImmutable])
+    (:invariant "Every state transition in the actor graph produces exactly one ledger entry; entries are append-only and sealed entries cannot be modified o")
+    (:meaning "audit-invariant"))
+
+  (class :spray-shop-coordination/ShopEquipment
+    (:extends [:kotoba/Resource])
+    (:implements [:spray-shop-coordination/DomainGovernedArtifact])
+    (:primary-key :spray-shop-coordination/entityId)
+    (:required [:spray-shop-coordination/entityId :spray-shop-coordination/equipmentName :spray-shop-coordination/lastCalibration :spray-shop-coordination/operatingHours :spray-shop-coordination/isFireSafe :spray-shop-coordination/maintenanceIntervalDays])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Spray-coating equipment used in the shop, tracked for calibration and safety compliance."))
+
+  (relation :spray-shop-coordination/assignedToCrew
+    (:from :spray-shop-coordination/SprayShopJob)
+    (:to :spray-shop-coordination/SprayCrewMember)
+    (:foreign-key :spray-shop-coordination/entityId))
+
+  (relation :spray-shop-coordination/executedByProcess
+    (:from :spray-shop-coordination/SprayShopJob)
+    (:to :spray-shop-coordination/CoatingProcess)
+    (:foreign-key :spray-shop-coordination/entityId))
+
+  (relation :spray-shop-coordination/governedByPolicy
+    (:from :spray-shop-coordination/CoatingProcess)
+    (:to :spray-shop-coordination/ShopGovernorPolicy)
+    (:foreign-key :spray-shop-coordination/entityId))
+
+  (relation :spray-shop-coordination/loggedInLedger
+    (:from :spray-shop-coordination/SprayShopJob)
+    (:to :spray-shop-coordination/AuditLedgerEntry)
+    (:foreign-key :spray-shop-coordination/entityId))
+
+  (relation :spray-shop-coordination/operatedWithEquipment
+    (:from :spray-shop-coordination/CoatingProcess)
+    (:to :spray-shop-coordination/ShopEquipment)
+    (:foreign-key :spray-shop-coordination/entityId))
+
+  (action :spray-shop-coordination/schedule-spray-job
+    (:target :spray-shop-coordination/SprayShopJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a spray-coating job in the shop schedule with priority and timeline assignment."))
+
+  (action :spray-shop-coordination/assign-crew-to-job
+    (:target :spray-shop-coordination/SprayCrewMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Links a certified spray crew member to a scheduled job, enforcing provenance and certification checks."))
+
+  (action :spray-shop-coordination/record-process-measurement
+    (:target :spray-shop-coordination/CoatingProcess)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs physical measurements (pressure, film thickness, cure time) from a coating process run."))
+
+  (action :spray-shop-coordination/evaluate-governor-policy
+    (:target :spray-shop-coordination/ShopGovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs a governor evaluation cycle against active policies to check hard-invariant compliance."))
+
+  (action :spray-shop-coordination/seal-audit-ledger-entry
+    (:target :spray-shop-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an audit ledger entry as immutable, preventing further modification."))
+
+  (action :spray-shop-coordination/calibrate-shop-equipment
+    (:target :spray-shop-coordination/ShopEquipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a calibration event for spray equipment and resets the operating-hours counter."))
+
+)

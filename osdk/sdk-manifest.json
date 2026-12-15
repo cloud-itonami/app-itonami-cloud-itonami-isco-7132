@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-713-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco7132",
+  "ontologySha256": "418237b5fbd204c5e85bb516b75f635ec72530a287e978201a1faddbe13d91a6",
+  "ontologyMetadataSha256": "cec1b1dfdc6e3bbf69d8fccae4f635dc579f01d8af346aef358ef7f3f5decfff",
+  "sdkTreeSha256": "078ae427302c741dfc99ef6a604ad83af946af0e8e689df7f033aed0576fbc12",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c6de91d1c84c7b43b37bf465aa610c3becfa73406f7af5a8943115ff16429d3f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "16f8c1da3344ec3613ea066edae8aa4d23df620675b0fdb5a0e068b51512646a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "dc12956f6f8ddc95502628e0efdcd70dd69dd67442cc53132e4b0cd088f7c9b3"
+    },
+    {
+      "path": "sdk/ontology/actions/assignCrewToJob.ts",
+      "sha256": "c8f918d79798d819fc79e14c40940aaf8f8f5ba84007a0ab85d18279049d466f"
+    },
+    {
+      "path": "sdk/ontology/actions/calibrateShopEquipment.ts",
+      "sha256": "0e2f1e6ee09b10579ee3cf7360fe80b1a1be45555a818d750f3b224bd62c9a65"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateGovernorPolicy.ts",
+      "sha256": "5107ff36a9ffe0aaea65d24a15242d96aab3fd647963f369ec8e2a4462a3aefa"
+    },
+    {
+      "path": "sdk/ontology/actions/recordProcessMeasurement.ts",
+      "sha256": "3bc2a95b9ffceb31975f18e481b6637698896680aadb5c4d6563765d2e9bdb37"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleSprayJob.ts",
+      "sha256": "c75948a45fd8409609238821208c679b1bb432406f573149754a622d648cf1e9"
+    },
+    {
+      "path": "sdk/ontology/actions/sealAuditLedgerEntry.ts",
+      "sha256": "a31782de7fdfae862a23162da46aa7f321aa3af32796c094858ef29c62265f11"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "50bfb2328832d54245fb5b2de16350e77d90b1015f9458ffd07898943fd758c3"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f964f8a7756ea74269c5aefc8dde9733718339f12ddad7d034034a76803c7927"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "f2ff3f304f93e11ef1bc1afa3d6010a5bcae263bee3fdb3c5c8344caf315df32"
+    },
+    {
+      "path": "sdk/ontology/objects/CoatingProcess.ts",
+      "sha256": "c0af508dbf0e6801954a4c7ced03a405114c0a4efa443268053cb001334f4955"
+    },
+    {
+      "path": "sdk/ontology/objects/ShopEquipment.ts",
+      "sha256": "72419f98c2e1a5ece1a760421a02d849f1395890e2f79eec47708b14ca395935"
+    },
+    {
+      "path": "sdk/ontology/objects/ShopGovernorPolicy.ts",
+      "sha256": "4fca40b78f8b48824eff382e7f363f06d8a93c18fb695fc6527eebf0aa2b73ee"
+    },
+    {
+      "path": "sdk/ontology/objects/SprayCrewMember.ts",
+      "sha256": "fe1ad3e37704393e1edb8507e36ec0fdaff786f441025cdb6f26137bde67c5c5"
+    },
+    {
+      "path": "sdk/ontology/objects/SprayShopJob.ts",
+      "sha256": "ead53fe5cad62ac4995cf4324b9594dffba2c9e267e5477ee92e2e01cfc33299"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
