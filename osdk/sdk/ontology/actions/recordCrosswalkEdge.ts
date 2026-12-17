@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace scheduleSprayJob {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -23,20 +41,8 @@ export namespace scheduleSprayJob {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    finishType: {
-      displayName: 'FinishType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,35 +53,35 @@ export namespace scheduleSprayJob {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    jobCode: {
-      displayName: 'JobCode';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    priority: {
-      displayName: 'Priority';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    scheduledEnd: {
-      displayName: 'ScheduledEnd';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    scheduledStart: {
-      displayName: 'ScheduledStart';
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +98,32 @@ export namespace scheduleSprayJob {
   };
 
   /**
-   * Creates or updates a spray-coating job in the shop schedule with priority and timeline assignment.
+   * Record a verified crosswalk edge from ISCO-7132.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly finishType: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly jobCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly priority?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledEnd?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly scheduledStart: ActionParam.PrimitiveType<'timestamp'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace scheduleSprayJob {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates or updates a spray-coating job in the shop schedule with priority and timeline assignment.
+     * Record a verified crosswalk edge from ISCO-7132.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: scheduleSprayJob.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<scheduleSprayJob.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates or updates a spray-coating job in the shop schedule with priority and timeline assignment.
+ * Record a verified crosswalk edge from ISCO-7132.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} finishType
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} jobCode
- * @param {ActionParam.PrimitiveType<"integer">} [priority]
- * @param {ActionParam.PrimitiveType<"timestamp">} [scheduledEnd]
- * @param {ActionParam.PrimitiveType<"timestamp">} scheduledStart
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface scheduleSprayJob extends ActionDefinition<scheduleSprayJob.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'scheduleSprayJob';
-    description: 'Creates or updates a spray-coating job in the shop schedule with priority and timeline assignment.';
-    displayName: 'Schedule Spray Job';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-7132.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      SprayShopJob: {
+      Isco7132CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: scheduleSprayJob.ParamsDefinition;
-    rid: 'ri.action.schedule-spray-job';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'schedule-spray-job';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: scheduleSprayJob.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'scheduleSprayJob';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'schedule-spray-job';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const scheduleSprayJob: scheduleSprayJob = {
-  apiName: 'scheduleSprayJob',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'schedule-spray-job',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

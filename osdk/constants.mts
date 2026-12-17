@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-7132" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-713-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.sprayshopcoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco7132" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco7132" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Spray Coating Shop Coordination Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governor-gated ontology for spray-shop job scheduling, crew management, and coating-process logistics coordination under ISCO-08 7132." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/spray-shop-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-7132 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-7132: cloud-itonami-isco-7132" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco7132ToRepositoryAnchor",
+    "fromObject": "Isco7132SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco7132ToCanonicalParent",
+    "fromObject": "Isco7132SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-7132-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "SprayShopJob": "entityId",
-  "SprayCrewMember": "entityId",
-  "CoatingProcess": "entityId",
-  "ShopGovernorPolicy": "entityId",
-  "AuditLedgerEntry": "entityId",
-  "ShopEquipment": "entityId"
+  "Isco7132SchemeEntry": "schemeEntryId",
+  "Isco7132ConceptNode": "conceptNodeId",
+  "Isco7132CrosswalkEdge": "crosswalkEdgeId",
+  "Isco7132Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "schedule-spray-job": {
-    "objectType": "SprayShopJob",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco7132SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "assign-crew-to-job": {
-    "objectType": "SprayCrewMember",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco7132ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "record-process-measurement": {
-    "objectType": "CoatingProcess",
-    "primaryKey": "entityId"
-  },
-  "evaluate-governor-policy": {
-    "objectType": "ShopGovernorPolicy",
-    "primaryKey": "entityId"
-  },
-  "seal-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
-  },
-  "calibrate-shop-equipment": {
-    "objectType": "ShopEquipment",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco7132CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
