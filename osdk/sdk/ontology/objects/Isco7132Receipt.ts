@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SprayShopJob } from './SprayShopJob.js';
+import type { Isco7132SchemeEntry } from './Isco7132SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SprayCrewMember {
+export namespace Isco7132Receipt {
   export type PropertyKeys =
-    | 'certificationLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hireDate'
-    | 'isCertified'
-    | 'provenanceHash'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'workerName';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedJobs: $SingleLinkAccessor<SprayShopJob>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7132SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificationLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace SprayCrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,21 +70,39 @@ export namespace SprayCrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'HireDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hireDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCertified'
+     *   display name: 'ReceiptId'
      */
-    readonly isCertified: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceHash'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly provenanceHash: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace SprayCrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'WorkerName'
+     *   display name: 'VerifiedAt'
      */
-    readonly workerName: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SprayCrewMember, SprayCrewMember.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7132Receipt, Isco7132Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SprayCrewMember.Props = keyof SprayCrewMember.Props,
-  > = $Osdk.Instance<SprayCrewMember, OPTIONS, K>;
+    K extends keyof Isco7132Receipt.Props = keyof Isco7132Receipt.Props,
+  > = $Osdk.Instance<Isco7132Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SprayCrewMember.Props = keyof SprayCrewMember.Props,
+    K extends keyof Isco7132Receipt.Props = keyof Isco7132Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SprayCrewMember extends $ObjectTypeDefinition {
+export interface Isco7132Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SprayCrewMember';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7132Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SprayCrewMember.ObjectSet;
-    props: SprayCrewMember.Props;
-    linksType: SprayCrewMember.Links;
-    strictProps: SprayCrewMember.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SprayCrewMember';
-    description: 'An individual worker assigned to spray-coating operations, with provenance and certification tracking.';
-    displayName: 'Spray Crew Member';
+    objectSet: Isco7132Receipt.ObjectSet;
+    props: Isco7132Receipt.Props;
+    linksType: Isco7132Receipt.Links;
+    strictProps: Isco7132Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7132Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7132.';
+    displayName: 'ISCO-7132 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface SprayCrewMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedJobs: $ObjectMetadata.Link<SprayShopJob, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco7132SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface SprayCrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,21 +205,39 @@ export interface SprayCrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HireDate'
+       *   display name: 'OntologyVerificationState'
        */
-      hireDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCertified'
+       *   display name: 'ReceiptId'
        */
-      isCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceHash'
+       *   display name: 'RepositoryAnchorId'
        */
-      provenanceHash: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface SprayCrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WorkerName'
+       *   display name: 'VerifiedAt'
        */
-      workerName: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SprayCrewMember';
+    rid: 'ri.Isco7132Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SprayCrewMember = {
+export const Isco7132Receipt = {
   type: 'object',
-  apiName: 'SprayCrewMember',
+  apiName: 'Isco7132Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SprayCrewMember',
+    rid: 'ri.Isco7132Receipt',
   },
-} satisfies SprayCrewMember & { internalDoNotUseMetadata: { rid: string } } as SprayCrewMember;
+} satisfies Isco7132Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7132Receipt;
